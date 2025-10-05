@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini E‑Learning</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:," />
+    <meta name="description" content="Mini e-learning platform prototype" />
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-inner">
+            <div class="brand" role="link" tabindex="0" data-nav="home">
+                <span class="logo">🎓</span>
+                <span class="title">Mini E‑Learning</span>
+            </div>
+            <nav class="header-actions">
+                <button class="btn btn-secondary" id="resetProgressBtn" title="Reset progress">Reset</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" id="app" aria-live="polite"></main>
+
+    <footer class="app-footer">
+        <div class="container">
+            <span>Built as a simple prototype.</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Simple keyboard support to navigate home via brand
+        document.addEventListener('click', function(e){
+            var target = e.target.closest('[data-nav="home"]');
+            if(target){ location.hash = '#/'; }
+        });
+        document.addEventListener('keydown', function(e){
+            if(e.key === 'Enter'){
+                var active = document.activeElement;
+                if(active && active.getAttribute('data-nav') === 'home'){
+                    location.hash = '#/';
+                }
+            }
+        });
+    </script>
+    <noscript>
+        <div style="padding:16px" role="alert">This prototype requires JavaScript to run.</div>
+    </noscript>
+</body>
+</html>
+
