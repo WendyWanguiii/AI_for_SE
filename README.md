@@ -1,4 +1,4 @@
-# WoMini E‑Learning Platform
+# Mini E‑Learning Platform
 
 A minimal single‑page e‑learning prototype built with plain HTML, CSS, and JavaScript. It showcases a home page with a list of courses, a course detail view with lessons and progress, and a button to mark each course as completed. Progress is saved to localStorage so it persists across reloads.
 
